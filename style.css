@@ -7,6 +7,8 @@
   --papel: #fdf6e3;
   --tinta: #1d3b8c;
   --linea: rgba(29, 59, 140, 0.14);
+  --renglon: 2.2rem;
+  --margen: 3.2rem;
 }
 
 * {
@@ -22,8 +24,11 @@ body {
 body {
   font-family: "Caveat", "Segoe Print", "Comic Sans MS", cursive;
   color: var(--tinta);
-  background:
-    radial-gradient(ellipse at top, var(--noche-2) 0%, var(--noche) 60%) fixed;
+  background-color: var(--noche);
+  background-image: radial-gradient(ellipse at top, var(--noche-2) 0%, var(--noche) 60%);
+  background-repeat: no-repeat;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
   overflow-x: hidden;
   position: relative;
 }
@@ -95,13 +100,15 @@ main {
   position: relative;
   max-width: 720px;
   width: 100%;
-  padding: 3rem 3rem 3rem 4.5rem;
+  padding: 3rem 3rem 3rem calc(var(--margen) + 1.3rem);
   font-size: clamp(1.45rem, 2.6vw, 1.8rem);
-  line-height: 2.2rem;
+  line-height: var(--renglon);
+  overflow-wrap: break-word;
+  hyphens: auto;
   background-color: var(--papel);
   background-image:
-    linear-gradient(90deg, transparent 3.2rem, rgba(179, 32, 43, 0.35) 3.2rem, rgba(179, 32, 43, 0.35) 3.3rem, transparent 3.3rem),
-    repeating-linear-gradient(to bottom, transparent 0, transparent calc(2.2rem - 1px), var(--linea) calc(2.2rem - 1px), var(--linea) 2.2rem);
+    linear-gradient(90deg, transparent var(--margen), rgba(179, 32, 43, 0.35) var(--margen), rgba(179, 32, 43, 0.35) calc(var(--margen) + 2px), transparent calc(var(--margen) + 2px)),
+    repeating-linear-gradient(to bottom, transparent 0, transparent calc(var(--renglon) - 1px), var(--linea) calc(var(--renglon) - 1px), var(--linea) var(--renglon));
   background-position: 0 1.4rem;
   border-radius: 4px;
   box-shadow:
@@ -115,7 +122,7 @@ main {
 
 .carta p,
 .carta ul {
-  margin: 0 0 2.2rem;
+  margin: 0 0 var(--renglon);
 }
 
 .sello {
@@ -203,16 +210,75 @@ footer {
   to { transform: translate(var(--deriva, 0), 110vh) rotate(360deg); }
 }
 
+/* Teléfonos */
 @media (max-width: 600px) {
-  .carta {
-    padding: 2.5rem 1.2rem 2rem 3.2rem;
-    background-image:
-      linear-gradient(90deg, transparent 2.3rem, rgba(179, 32, 43, 0.35) 2.3rem, rgba(179, 32, 43, 0.35) 2.4rem, transparent 2.4rem),
-      repeating-linear-gradient(to bottom, transparent 0, transparent calc(2.2rem - 1px), var(--linea) calc(2.2rem - 1px), var(--linea) 2.2rem);
-    transform: none;
+  :root {
+    --renglon: 1.9rem;
+    --margen: 1.6rem;
   }
-  .sello { font-size: 1.8rem; }
-  .fecha { margin-right: 3.5rem !important; }
+
+  .cielo {
+    padding: calc(1.5rem + env(safe-area-inset-top)) 1rem 0.5rem;
+  }
+
+  .estrella { font-size: 2.6rem; }
+
+  h1 {
+    font-size: 2.6rem;
+    line-height: 1.1;
+  }
+
+  .subtitulo { font-size: 1.35rem; }
+
+  main {
+    padding: 1rem 0.75rem 2rem;
+  }
+
+  .carta {
+    margin: 10px;
+    padding: 4.2rem 1rem 1.8rem calc(var(--margen) + 0.7rem);
+    font-size: 1.4rem;
+    transform: none;
+    box-shadow:
+      0 0 0 5px var(--rojo),
+      0 0 0 7px var(--oro),
+      0 0 0 11px var(--verde),
+      0 15px 35px rgba(0, 0, 0, 0.55);
+  }
+
+  .sello {
+    top: 0.8rem;
+    right: 0.8rem;
+    font-size: 1.6rem;
+    padding: 0.1rem 0.4rem;
+  }
+
+  .fecha {
+    margin-right: 0 !important;
+    font-size: 0.9em;
+  }
+
+  .lista {
+    padding-left: 0;
+  }
+
+  .lista li {
+    padding-left: 1.6rem;
+    text-indent: -1.6rem;
+  }
+
+  .firma { font-size: 1.4em; }
+
+  footer {
+    font-size: 1.35rem;
+    padding: 0 1rem calc(1.5rem + env(safe-area-inset-bottom));
+  }
+}
+
+/* Teléfonos muy estrechos */
+@media (max-width: 360px) {
+  .carta { font-size: 1.25rem; }
+  h1 { font-size: 2.2rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -4,7 +4,7 @@
   if (!contenedor || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
   const simbolos = ["❄", "❅", "❆", "•"];
-  const total = window.innerWidth < 600 ? 25 : 50;
+  const total = window.innerWidth < 600 ? 18 : 50;
 
   for (let i = 0; i < total; i++) {
     const copo = document.createElement("span");

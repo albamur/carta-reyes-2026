@@ -19,10 +19,10 @@ Abre `index.html` en el navegador. No necesita instalar nada.
 1. Crea un repositorio vacío en GitHub (por ejemplo `carta-reyes-2026`), sin README.
 2. Sube el código:
    ```bash
-   git remote add origin https://github.com/TU_USUARIO/carta-reyes-2026.git
+   git remote add origin https://github.com/albamur/carta-reyes-2026.git
    git push -u origin main
    ```
 3. En GitHub ve a **Settings → Pages**, en *Source* elige **Deploy from a branch**, rama `main` y carpeta `/ (root)`, y pulsa **Save**.
-4. En un par de minutos estará publicada en `https://TU_USUARIO.github.io/carta-reyes-2026/`.
+4. En un par de minutos estará publicada en `https://albamur.github.io/carta-reyes-2026/`.
 
 ¡Felices Reyes! ✨
